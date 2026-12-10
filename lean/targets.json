@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061948-1B49-DysonMcKayCycleCliqueOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime $p\\ge 13$, among all finite disjoint unions of lexicographic products $C_r[K_s]$ with $r\\ge 3$ and $s\\ge 1$ that contain no induced regular subgraph on exactly $p$ vertices, prove that the maximum possible number of vertices equals \n$$B(p)=\\begin{cases}\n9(p-1)^2/8,&p\\equiv 1,5\\pmod{12},\\\\\n(p-1)(9p-7)/8,&p\\equiv 7\\pmod{12},\\\\\n(p-1)(9p-11)/8,&p\\equiv 11\\pmod{12}.\n\\end{cases}$$\nIn other words, every such union has at most $B(p)$ vertices and at least one such union has exactly $B(p)$ vertices. The graphs $G_p$ constructed in Theorem 4.2 of the source attain the proposed bounds.",
+          "title": "Dyson–McKay conjecture on optimal cycle–clique unions",
+          "value": "The conclusion determines the exact extremal order within this class of graphs and shows that the explicit lower-bound constructions for prime-order regular induced subgraphs are sharp within the class."
+        },
+        "zh": {
+          "statement": "对每个素数 $p\\ge 13$，考虑由字典积图 $C_r[K_s]$（$r\\ge 3$、$s\\ge 1$）组成的有限不交并，并要求其中不存在恰有 $p$ 个顶点的正则诱导子图。证明这类图的最大可能顶点数为\n$$B(p)=\\begin{cases}\n9(p-1)^2/8,&p\\equiv 1,5\\pmod{12},\\\\\n(p-1)(9p-7)/8,&p\\equiv 7\\pmod{12},\\\\\n(p-1)(9p-11)/8,&p\\equiv 11\\pmod{12}.\n\\end{cases}$$\n也就是说，每个满足条件的图的顶点数都不超过 $B(p)$，而且存在满足条件且恰有 $B(p)$ 个顶点的图。原文定理 4.2 构造的图 $G_p$ 达到这些界。",
+          "title": "Dyson–McKay 环图与团的字典积不交并最优性猜想",
+          "value": "该结论确定这类图的精确极值顶点数，并说明用于研究素数阶正则诱导子图的显式下界构造在此图类中是最优的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul W. Dyson",
+          "Brendan D. McKay"
+        ],
+        "locator": "§4, printed/PDF p. 12, paragraph immediately after the proof of Theorem 4.2, beginning “Although we won’t prove it, we believe the graphs in Theorem 4.2 are optimal for p ≥ 13”; the graph orders are specified in Theorem 4.2(a)–(d), p. 11.",
+        "path": "README.md",
+        "prior_credit": "Dyson and McKay proved attainment for the explicit graphs in Theorem 4.2. Their following paragraph leaves optimality in the stated cycle–clique class unproved. The independently registered TrureTuring theorem at the cited fixed revision proves both the upper bound and attainment for every prime p ≥ 13.",
+        "revision": "f67141a8ce43a1f1370aed9272ce5ca324bf135b",
+        "sha256": "fbf0727822579ed13b5d506bbea1cfd0e9dc113152c736a061bc51e4ea6ee693"
+      },
+      "state": "preparing",
+      "target_digest": "f170915f9c744d2f8b9e90f1d518d20ae1237e851d8eaea714cc51fd74df6a9c"
+    }
+  }
 }
