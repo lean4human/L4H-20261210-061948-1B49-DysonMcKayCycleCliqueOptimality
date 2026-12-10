@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible prime is 13. The paper exhibits larger avoiding constructions than G_p at p equal to 7 and 11.",
+      "clause": "prime-domain",
+      "conclusion": "For each such p the implication yields both an upper bound on every avoiding union and a union attaining that bound.",
+      "definitions": "Lean uses Nat.Prime on the same natural number that serves as the exact vertex count of the excluded induced subgraph.",
+      "dependencies": "Nat.Prime and natural-number comparison represent the domain. The p at least 5 premise of Theorem 4.2 applies to its construction.",
+      "hypotheses": "The two implications impose primality and the inclusive lower bound 13 on p, as required by the paragraph after Theorem 4.2.",
+      "nonvacuity": "The prime 13 satisfies both premises, and Theorem 4.2(a) supplies a nonempty avoiding union for that prime.",
+      "quantifiers": "The natural number p is universally quantified before either extremal assertion, so both obligations hold for each eligible prime.",
+      "scope_and_credit": "Dyson and McKay state the optimality conjecture for primes at least 13 after having proved the construction for primes at least 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum length r equal to 3 is a triangle and the minimum bag size s equal to 1 recovers a simple cycle. The empty list represents the empty union.",
+      "clause": "component-unions",
+      "conclusion": "The upper-bound implication and the equality witness both use Admissible, keeping their underlying families of unions identical.",
+      "definitions": "Each pair gives the cycle length in its first coordinate and the clique size in its second coordinate.",
+      "dependencies": "Finite lists of pairs and the indexed finite vertex type realize all such unions up to graph isomorphism, with disjoint component indices.",
+      "hypotheses": "Admissible demands r at least 3 and s at least 1 for every list entry, precisely the componentwise premises in the frozen text.",
+      "nonvacuity": "Theorem 4.2(a) supplies three copies of C_9[K_6] at p equal to 13, all of whose parameters meet the componentwise premises.",
+      "quantifiers": "Each finite list may have any length and admits its own pair of natural parameters at every position, including repeated pairs.",
+      "scope_and_credit": "The conjecture in the paragraph after Theorem 4.2 is about the stated product class. The same class governs both halves of the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r equal to 3, any two bags are equal or adjacent, yielding the complete graph on 3s vertices. For s equal to 1, the graph is the bare cycle.",
+      "clause": "product-adjacency",
+      "conclusion": "SimpleGraph.fromRel makes the relation loopless and symmetric, giving the clique edges within a bag and all edges between consecutive bags.",
+      "definitions": "Vertices have a component index, a cyclic bag index and an in-bag index. Equal or adjacent bag indices give the lexicographic-product relation.",
+      "dependencies": "The indexed Fin factors represent the two coordinates of a component and SimpleGraph.fromRel suppresses loops at identical vertices.",
+      "hypotheses": "For legal component sizes cyclic succession is taken modulo the positive cycle length, with equality of component indices required before it is tested.",
+      "nonvacuity": "For example, vertices in bags 0 and r minus 1 in the same component are adjacent by the modulo-r successor relation.",
+      "quantifiers": "The adjacency rule applies to any two indexed vertices, irrespective of which legal component and clique indices they carry.",
+      "scope_and_credit": "Section 4 uses the lexicographic products and cyclic bags underlying Lemma 4.1. The connectedness qualifier of that lemma applies to its local classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common degree may be zero, and a selected set may occupy several components. For instance, an independent set of p vertices is excluded.",
+      "clause": "exact-order-avoidance",
+      "conclusion": "The vertex-set test uses S.card equal to p, implementing the exact-order avoidance class R_p from the introduction and Theorem 4.2.",
+      "definitions": "The filter takes neighbors from the selected set itself, so its cardinality is the degree in the induced subgraph on those vertices.",
+      "dependencies": "Finset prevents repeated vertices and counts selected neighbors using the SimpleGraph adjacency relation and classical decidability.",
+      "hypotheses": "Avoidance is asserted with the same p as the prime-domain premise and is required in both the bound and the attaining witness.",
+      "nonvacuity": "The theorem on the explicit graphs supplies avoidance at eligible p, and any admissible union with fewer than p vertices also avoids the predicate.",
+      "quantifiers": "The negated predicate excludes every selected finite vertex set of cardinality p whose internal degrees all agree with some natural number d.",
+      "scope_and_credit": "Section 1 distinguishes avoidance of order exactly p from avoidance of order at least p, and Section 4 uses the exact-order version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For residues 1 and 5, p minus 1 is divisible by 4. For residues 7 and 11, the two factors are even and the second factor is divisible by 4.",
+      "clause": "piecewise-order",
+      "conclusion": "The first expression equals the order in both Theorem 4.2(a) and (b), and the following expressions give the orders in (c) and (d), respectively.",
+      "definitions": "The cases give 9 times the square of p minus 1 divided by 8, then the products with 9p minus 7 and 9p minus 11 divided by 8.",
+      "dependencies": "The four theorem constructions count vertices via products of cycle lengths and bag sizes. On the prime domain each displayed division by 8 is exact.",
+      "hypotheses": "A prime p at least 13 is coprime to 12, so its residue is 1, 5, 7 or 11. The final else branch therefore denotes residue 11.",
+      "nonvacuity": "The first eligible input p equal to 13 gives 162, the order of three copies of C_9[K_6] in Theorem 4.2(a).",
+      "quantifiers": "The piecewise bound is evaluated at the same prime p in the universal inequality and in the existential equality.",
+      "scope_and_credit": "Theorem 4.2 attributes these orders to the authors’ explicit examples. The following conjecture asserts their optimality in the product class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes the equality case and also applies to the zero-vertex list, whose order is zero.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The comparison is order comps less than or equal to bound p, allowing equality and enforcing the upper bound in the desired direction.",
+      "definitions": "The function order sums r times s over the components because each component has r bags of s vertices.",
+      "dependencies": "The first conjunct uses order, bound and exact-order avoidance with the definitions and domain checked in the preceding clauses.",
+      "hypotheses": "Each list is subject to componentwise admissibility and absence of a regular induced subgraph on exactly p vertices.",
+      "nonvacuity": "Theorem 4.2 furnishes avoiding unions of the bound size, so the quantified premise is witnessed even at the proposed maximum.",
+      "quantifiers": "For every eligible prime, the implication in the first conjunct ranges over every finite list of component pairs.",
+      "scope_and_credit": "This is the part left open by Dyson and McKay in the paragraph after Theorem 4.2. The registered TrureTuring result provides the upper-bound conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four cases of Theorem 4.2 cover all eligible primes. At p equal to 13 its first case already has positive component and bag counts.",
+      "clause": "attainment",
+      "conclusion": "Its order equals the piecewise bound. Together with the universal inequality this identifies an attained maximum.",
+      "definitions": "The witness is a finite union in the same class as the upper bound, and its order is the sum of the products for its bag sizes and cycle lengths.",
+      "dependencies": "The same bound and avoidance definitions are reused in both conjuncts. Theorem 4.2 supplies the existential witnesses as graphs in the class.",
+      "hypotheses": "The existential conjunction requires that the witness list be admissible and avoid induced regular subgraphs on exactly p vertices.",
+      "nonvacuity": "Theorem 4.2 proves that its explicit G_p avoids exact order p, with the required vertex count given in each of parts (a) through (d).",
+      "quantifiers": "The existential component list is inside the universal quantifier over eligible primes, so a different witness may be used for each p.",
+      "scope_and_credit": "Dyson and McKay proved attainment in Theorem 4.2. The pinned TrureTuring result packages that direction with the universal upper bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1a9c24645de6754e67ce46ad1e2062288ce1cce1d140e3aa190fabec0c82a80",
+  "repository": "lean4human/L4H-20261210-061948-1B49-DysonMcKayCycleCliqueOptimality",
+  "reviewer_operation": "site-review-o-ID4wgPpu-hfyqKYi7__nDwxGW93lADFK4F75sS6Lg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript captures the prime domain of the conjecture on printed page 12, the precise graph class and exact-order avoidance, and all the orders from Theorem 4.2 on page 11, whose attaining constructions it cites. The Lean goal contains both the upper bound for every admissible avoiding union and an admissible avoiding union attaining it. The audit checks graph structure, induced regularity, arithmetic branches, and each extremal direction against that full statement. Theorem 4.2 supplies the attaining side, with the conjectural upper bound proposed in the following paragraph.",
+  "source_digest": "fbf0727822579ed13b5d506bbea1cfd0e9dc113152c736a061bc51e4ea6ee693",
+  "target_id": "proposition"
+}

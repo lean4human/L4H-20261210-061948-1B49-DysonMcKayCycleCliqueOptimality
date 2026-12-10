@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime $p\\ge 13$",
+      "id": "prime-domain",
+      "lean_fragment": "∀ p : ℕ, p.Prime → 13 ≤ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite disjoint unions of lexicographic products $C_r[K_s]$ with $r\\ge 3$ and $s\\ge 1$",
+      "id": "component-unions",
+      "lean_fragment": "∀ c ∈ comps, 3 ≤ c.1 ∧ 1 ≤ c.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $C_r[K_s]$, each cycle vertex is replaced by a clique of size $s$; two distinct vertices are adjacent exactly when they belong to the same clique or to cliques corresponding to adjacent cycle vertices. In a disjoint union there are no edges between different components.",
+      "id": "product-adjacency",
+      "lean_fragment": "abbrev DysonMcKayTarget.Vert (comps : List (ℕ × ℕ)) : Type :=\n  Σ i : Fin comps.length, Fin (comps.get i).1 × Fin (comps.get i).2\n\ndef DysonMcKayTarget.CycleClose (r a b : ℕ) : Prop :=\n  a = b ∨ (a + 1) % r = b ∨ (b + 1) % r = a\n\ndef DysonMcKayTarget.unionGraph (comps : List (ℕ × ℕ)) :\n    SimpleGraph (DysonMcKayTarget.Vert comps) :=\n  SimpleGraph.fromRel fun u v =>\n    ∃ _ : u.1 = v.1,\n      DysonMcKayTarget.CycleClose (comps.get u.1).1 u.2.1.val v.2.1.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that contain no induced regular subgraph on exactly $p$ vertices",
+      "id": "exact-order-avoidance",
+      "lean_fragment": "def DysonMcKayTarget.HasRegularInduced (comps : List (ℕ × ℕ)) (p : ℕ) : Prop :=\n  ∃ S : Finset (DysonMcKayTarget.Vert comps), S.card = p ∧ ∃ d : ℕ,\n    ∀ v ∈ S, (S.filter fun w => (DysonMcKayTarget.unionGraph comps).Adj v w).card = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$B(p)=\\begin{cases}\n9(p-1)^2/8,&p\\equiv 1,5\\pmod{12},\\\\\n(p-1)(9p-7)/8,&p\\equiv 7\\pmod{12},\\\\\n(p-1)(9p-11)/8,&p\\equiv 11\\pmod{12}.\n\\end{cases}$$",
+      "id": "piecewise-order",
+      "lean_fragment": "def DysonMcKayTarget.bound (p : ℕ) : ℕ :=\n  if p % 12 = 1 ∨ p % 12 = 5 then 9 * (p - 1) ^ 2 / 8\n  else if p % 12 = 7 then (p - 1) * (9 * p - 7) / 8\n  else (p - 1) * (9 * p - 11) / 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every such union has at most $B(p)$ vertices",
+      "id": "universal-upper-bound",
+      "lean_fragment": "(∀ comps : List (ℕ × ℕ), DysonMcKayTarget.Admissible comps →\n      ¬ DysonMcKayTarget.HasRegularInduced comps p →\n      DysonMcKayTarget.order comps ≤ DysonMcKayTarget.bound p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least one such union has exactly $B(p)$ vertices. The graphs $G_p$ constructed in Theorem 4.2 of the source attain the proposed bounds.",
+      "id": "attainment",
+      "lean_fragment": "∃ comps : List (ℕ × ℕ), DysonMcKayTarget.Admissible comps ∧\n      ¬ DysonMcKayTarget.HasRegularInduced comps p ∧\n      DysonMcKayTarget.order comps = DysonMcKayTarget.bound p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f67141a8ce43a1f1370aed9272ce5ca324bf135b",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the exact extremum for every prime at least 13 in the cycle–clique union class. It states both an upper bound over all avoiding unions and the existence of a union attaining it.",
+      "credit": "Paul W. Dyson and Brendan D. McKay posed the optimality assertion in Section 4 and proved the attaining constructions in Theorem 4.2. The registered TrureTuring theorem proves the universal upper bound together with attainment.",
+      "motivation": "These cycle–clique unions produce explicit lower bounds for the Ramsey number that forces an induced regular subgraph of a prescribed prime order. The conjecture asks how far the construction can go within this family.",
+      "statement": "For every prime $p\\ge 13$, among all finite disjoint unions of lexicographic products $C_r[K_s]$ with $r\\ge 3$ and $s\\ge 1$ that contain no induced regular subgraph on exactly $p$ vertices, prove that the maximum possible number of vertices equals \n$$B(p)=\\begin{cases}\n9(p-1)^2/8,&p\\equiv 1,5\\pmod{12},\\\\\n(p-1)(9p-7)/8,&p\\equiv 7\\pmod{12},\\\\\n(p-1)(9p-11)/8,&p\\equiv 11\\pmod{12}.\n\\end{cases}$$\nIn other words, every such union has at most $B(p)$ vertices and at least one such union has exactly $B(p)$ vertices. The graphs $G_p$ constructed in Theorem 4.2 of the source attain the proposed bounds.",
+      "title": "Dyson–McKay conjecture on optimal cycle–clique unions"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画每个至少为 13 的素数对应的精确极值，同时要求每个避开指定阶数的合法不交并都满足上界，以及至少有一个合法不交并达到该上界。",
+      "credit": "Paul W. Dyson 和 Brendan D. McKay 在第 4 节提出最优性猜想，并在定理 4.2 证明构造的可达性。TrureTuring 已登记的固定声明证明了普遍上界及可达性。",
+      "motivation": "用环图与团的字典积构造不交并，可以为强制出现指定素数阶正则诱导子图的 Ramsey 数提供显式下界。猜想询问这一图类中构造能达到的最大顶点数。",
+      "statement": "对每个素数 $p\\ge 13$，考虑由字典积图 $C_r[K_s]$（$r\\ge 3$、$s\\ge 1$）组成的有限不交并，并要求其中不存在恰有 $p$ 个顶点的正则诱导子图。证明这类图的最大可能顶点数为\n$$B(p)=\\begin{cases}\n9(p-1)^2/8,&p\\equiv 1,5\\pmod{12},\\\\\n(p-1)(9p-7)/8,&p\\equiv 7\\pmod{12},\\\\\n(p-1)(9p-11)/8,&p\\equiv 11\\pmod{12}.\n\\end{cases}$$\n也就是说，每个满足条件的图的顶点数都不超过 $B(p)$，而且存在满足条件且恰有 $B(p)$ 个顶点的图。原文定理 4.2 构造的图 $G_p$ 达到这些界。",
+      "title": "Dyson–McKay 环图与团的字典积不交并最优性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061948-1B49-DysonMcKayCycleCliqueOptimality",
+  "review_scope": {
+    "boundary_cases": "The cycle length may be three, giving a clique, and the bag size may be one. Primes seven and eleven are below the stated threshold, and all eligible prime residues are covered by the three branches.",
+    "correspondence": {
+      "conclusion": "The order of every avoiding legal union is at most the piecewise value, and some such union has order equal to that value.",
+      "correspondence": "The four residue cases of Theorem 4.2 become three arithmetic branches. Both directions use the same graph class, avoidance criterion and bound.",
+      "definitions": "A list entry gives a cycle and a common clique size for all its bags. Component indices make the union disjoint. The induced degree counts neighbors among the selected vertices.",
+      "hypotheses": "The target requires a prime at least 13 and legal component sizes. Each graph being bounded, and the equality witness, must avoid an induced regular subgraph on exactly p vertices.",
+      "reviewer": "site-review-o-ID4wgPpu-hfyqKYi7__nDwxGW93lADFK4F75sS6Lg",
+      "scope": "The extremum is over finite disjoint unions of cycle–clique lexicographic products, with p prime and at least 13. The statement leaves the choice of attaining union unrestricted within that class.",
+      "source_statement": "Section 4 of arXiv:2604.08215v3, printed pages 11–12. The paragraph immediately after Theorem 4.2 proposes optimality for primes at least 13, and parts (a) through (d) supply the four constructions and their orders."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines all graph and arithmetic predicates it uses. The paper supplies the attaining graphs. The fixed TrureTuring result is cited separately as proof evidence.",
+    "domains": "The prime, cycle length, clique size and common degree are natural numbers. Vertices and vertex subsets are finite, and both degree zero and disconnected induced subgraphs are included.",
+    "nonvacuity": "Theorem 4.2 supplies an avoiding union of the stated order for each eligible prime. For p equal to 13, three copies of C_9[K_6] give 162 vertices.",
+    "preparer": "site-publication-f67141a8ce43a1f1370aed9272ce5ca324bf135b",
+    "reviewer": "site-review-o-ID4wgPpu-hfyqKYi7__nDwxGW93lADFK4F75sS6Lg",
+    "source_sha256": "fbf0727822579ed13b5d506bbea1cfd0e9dc113152c736a061bc51e4ea6ee693",
+    "target_digest": "f170915f9c744d2f8b9e90f1d518d20ae1237e851d8eaea714cc51fd74df6a9c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul W. Dyson",
+      "Brendan D. McKay"
+    ],
+    "locator": "§4, printed/PDF p. 12, paragraph immediately after the proof of Theorem 4.2, beginning “Although we won’t prove it, we believe the graphs in Theorem 4.2 are optimal for p ≥ 13”; the graph orders are specified in Theorem 4.2(a)–(d), p. 11.",
+    "path": "README.md",
+    "prior_credit": "Dyson and McKay proved attainment for the explicit graphs in Theorem 4.2. Their following paragraph leaves optimality in the stated cycle–clique class unproved. The independently registered TrureTuring theorem at the cited fixed revision proves both the upper bound and attainment for every prime p ≥ 13.",
+    "revision": "f67141a8ce43a1f1370aed9272ce5ca324bf135b",
+    "sha256": "fbf0727822579ed13b5d506bbea1cfd0e9dc113152c736a061bc51e4ea6ee693"
+  },
+  "source_digest": "fbf0727822579ed13b5d506bbea1cfd0e9dc113152c736a061bc51e4ea6ee693",
+  "sources": {
+    "README.md": {
+      "sha256": "fbf0727822579ed13b5d506bbea1cfd0e9dc113152c736a061bc51e4ea6ee693"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev DysonMcKayTarget.Vert (comps : List (ℕ × ℕ)) : Type :=\n  Σ i : Fin comps.length, Fin (comps.get i).1 × Fin (comps.get i).2\n\ndef DysonMcKayTarget.CycleClose (r a b : ℕ) : Prop :=\n  a = b ∨ (a + 1) % r = b ∨ (b + 1) % r = a\n\ndef DysonMcKayTarget.unionGraph (comps : List (ℕ × ℕ)) :\n    SimpleGraph (DysonMcKayTarget.Vert comps) :=\n  SimpleGraph.fromRel fun u v =>\n    ∃ _ : u.1 = v.1,\n      DysonMcKayTarget.CycleClose (comps.get u.1).1 u.2.1.val v.2.1.val\n\nopen Classical in\ndef DysonMcKayTarget.HasRegularInduced (comps : List (ℕ × ℕ)) (p : ℕ) : Prop :=\n  ∃ S : Finset (DysonMcKayTarget.Vert comps), S.card = p ∧ ∃ d : ℕ,\n    ∀ v ∈ S, (S.filter fun w => (DysonMcKayTarget.unionGraph comps).Adj v w).card = d\n\ndef DysonMcKayTarget.Admissible (comps : List (ℕ × ℕ)) : Prop :=\n  ∀ c ∈ comps, 3 ≤ c.1 ∧ 1 ≤ c.2\n\ndef DysonMcKayTarget.order (comps : List (ℕ × ℕ)) : ℕ :=\n  (comps.map fun c => c.1 * c.2).sum\n\ndef DysonMcKayTarget.bound (p : ℕ) : ℕ :=\n  if p % 12 = 1 ∨ p % 12 = 5 then 9 * (p - 1) ^ 2 / 8\n  else if p % 12 = 7 then (p - 1) * (9 * p - 7) / 8\n  else (p - 1) * (9 * p - 11) / 8\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → 13 ≤ p →\n    (∀ comps : List (ℕ × ℕ), DysonMcKayTarget.Admissible comps →\n      ¬ DysonMcKayTarget.HasRegularInduced comps p →\n      DysonMcKayTarget.order comps ≤ DysonMcKayTarget.bound p) ∧\n    ∃ comps : List (ℕ × ℕ), DysonMcKayTarget.Admissible comps ∧\n      ¬ DysonMcKayTarget.HasRegularInduced comps p ∧\n      DysonMcKayTarget.order comps = DysonMcKayTarget.bound p\n",
+    "state": "preparing",
+    "target_digest": "f170915f9c744d2f8b9e90f1d518d20ae1237e851d8eaea714cc51fd74df6a9c"
+  },
+  "target_id": "proposition"
+}
