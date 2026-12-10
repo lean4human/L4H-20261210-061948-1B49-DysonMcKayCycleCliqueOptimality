@@ -24,6 +24,30 @@
           "value": "该结论确定这类图的精确极值顶点数，并说明用于研究素数阶正则诱导子图的显式下界构造在此图类中是最优的。"
         }
       },
+      "review": {
+        "boundary_cases": "The cycle length may be three, giving a clique, and the bag size may be one. Primes seven and eleven are below the stated threshold, and all eligible prime residues are covered by the three branches.",
+        "correspondence": {
+          "conclusion": "The order of every avoiding legal union is at most the piecewise value, and some such union has order equal to that value.",
+          "correspondence": "The four residue cases of Theorem 4.2 become three arithmetic branches. Both directions use the same graph class, avoidance criterion and bound.",
+          "definitions": "A list entry gives a cycle and a common clique size for all its bags. Component indices make the union disjoint. The induced degree counts neighbors among the selected vertices.",
+          "hypotheses": "The target requires a prime at least 13 and legal component sizes. Each graph being bounded, and the equality witness, must avoid an induced regular subgraph on exactly p vertices.",
+          "reviewer": "site-review-o-ID4wgPpu-hfyqKYi7__nDwxGW93lADFK4F75sS6Lg",
+          "scope": "The extremum is over finite disjoint unions of cycle–clique lexicographic products, with p prime and at least 13. The statement leaves the choice of attaining union unrestricted within that class.",
+          "source_statement": "Section 4 of arXiv:2604.08215v3, printed pages 11–12. The paragraph immediately after Theorem 4.2 proposes optimality for primes at least 13, and parts (a) through (d) supply the four constructions and their orders."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines all graph and arithmetic predicates it uses. The paper supplies the attaining graphs. The fixed TrureTuring result is cited separately as proof evidence.",
+        "domains": "The prime, cycle length, clique size and common degree are natural numbers. Vertices and vertex subsets are finite, and both degree zero and disconnected induced subgraphs are included.",
+        "evidence": {
+          "audit_sha256": "28156407dc03b6f73eaaf213de35ccff44723ea4276231d5754e5570d4458224",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1a9c24645de6754e67ce46ad1e2062288ce1cce1d140e3aa190fabec0c82a80"
+        },
+        "nonvacuity": "Theorem 4.2 supplies an avoiding union of the stated order for each eligible prime. For p equal to 13, three copies of C_9[K_6] give 162 vertices.",
+        "preparer": "site-publication-f67141a8ce43a1f1370aed9272ce5ca324bf135b",
+        "reviewer": "site-review-o-ID4wgPpu-hfyqKYi7__nDwxGW93lADFK4F75sS6Lg",
+        "source_sha256": "fbf0727822579ed13b5d506bbea1cfd0e9dc113152c736a061bc51e4ea6ee693",
+        "target_digest": "f170915f9c744d2f8b9e90f1d518d20ae1237e851d8eaea714cc51fd74df6a9c"
+      },
       "source": {
         "authors": [
           "Paul W. Dyson",
@@ -35,7 +59,7 @@
         "revision": "f67141a8ce43a1f1370aed9272ce5ca324bf135b",
         "sha256": "fbf0727822579ed13b5d506bbea1cfd0e9dc113152c736a061bc51e4ea6ee693"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f170915f9c744d2f8b9e90f1d518d20ae1237e851d8eaea714cc51fd74df6a9c"
     }
   }
